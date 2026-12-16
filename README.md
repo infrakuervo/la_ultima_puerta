@@ -1,5 +1,7 @@
 # La Última Puerta
 
+> **Rama de prueba · [Pacto de ceniza](docs/pacto_de_ceniza.md)**. Pulsa F5 y abre el botón de la derecha del menú para probar sobres, guardia de dos bestias y tres oleadas automáticas. «Jugar» y «Continuar» siguen siendo la campaña. El enlace de Pages que aparece abajo corresponde a la versión publicada, no a esta prueba.
+
 Prototipo (Godot 4.7, GDScript) de «Primer asedio»: defiendes la última puerta del Infierno lanzando hechizos con el ratón (Brasa y Rayo) y criando bestias que mutan y suben de nivel.
 Se juega entero con el ratón, de la oleada 1 a la victoria o la derrota, y se reinicia desde la pantalla de resultados.
 

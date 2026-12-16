@@ -58,6 +58,7 @@ func buttons(m) -> Array:
 	var x: float = W * 0.5 - 160.0
 	match panel:
 		"main":
+			out.append({"id": "pacto", "rect": Rect2(902, 440, 312, 64), "text": "Pacto de ceniza"})
 			var y: float = 330.0
 			if started and m.sim.phase != "victory" and m.sim.phase != "defeat":
 				out.append({"id": "continue", "rect": Rect2(x, y, 320, 58), "text": "Continuar"})
@@ -174,6 +175,10 @@ func _do(m, id: String) -> void:
 			del_arm = id.substr(7)
 		return
 	match id:
+		"pacto":
+			var modo = load("res://scripts/pacto.gd").new()
+			m.add_child(modo)
+			return
 		"arbol":
 			m.open_tree_shop()
 		"personajes":
@@ -271,6 +276,18 @@ func draw(m) -> void:
 		# el demonio en reposo (animado si hay fotogramas) guarda el menú
 		m.draw_circle(Vector2(215, 520), 150.0, Color(1.0, 0.4, 0.12, 0.07))
 		m.draw_demon_at(Vector2(215, 640), 1.55)
+		m.draw_rect(Rect2(891, 332, 334, 223), Color(0.06, 0.02, 0.05, 0.8))
+		m.draw_rect(Rect2(891, 332, 334, 223), Color("a96034"), false, 1)
+		m._txt("NUEVO MODO", Vector2(891, 365), 15, Color("ffc279"), HORIZONTAL_ALIGNMENT_CENTER, 334)
+		for j in 3:
+			var r := Rect2(982 + j*54, 379, 43, 48)
+			m.draw_rect(r, Color("492427"))
+			m.draw_rect(r, Color("ffc279"), false, 1)
+			var tex := Art.tex(["ojo", "trueno", "horno"][j])
+			if tex != null:
+				var sz := tex.get_size() * minf(38.0/tex.get_width(), 43.0/tex.get_height())
+				m.draw_texture_rect(tex, Rect2(r.get_center()-sz*0.5,sz), false)
+		m._txt("Sobres y defensa automática", Vector2(891, 533), 17, Color("eed8c6"), HORIZONTAL_ALIGNMENT_CENTER, 334)
 		m._txt("LA ÚLTIMA PUERTA", Vector2(0, 190), 72, Color(1.0, 0.72, 0.38), HORIZONTAL_ALIGNMENT_CENTER, W)
 		m._txt("Defiende la puerta del Infierno. Cría bestias. Que no pase nadie.", Vector2(0, 240), 22, Color(0.9, 0.78, 0.7), HORIZONTAL_ALIGNMENT_CENTER, W)
 		if m.sim.meta_mode:

@@ -1791,7 +1791,7 @@ func _ai_ojo(c: Dictionary) -> void:
 	var tgt: Dictionary = {}
 	var best_d: float = 1e9
 	for e in enemies:
-		if e["dead"] or absi(int(e["lane"]) - int(c["lane"])) > 1:
+		if e["dead"] or absi(int(e["lane"]) - int(c["lane"])) > int(st.get("lane_reach", 1)):
 			continue
 		var d: float = absf(e["x"] - c["x"])
 		if d > float(st["range"]):
@@ -1817,7 +1817,7 @@ func _ojo_chain(c: Dictionary, origin: Dictionary) -> void:
 	for e in enemies:
 		if e["dead"] or e["id"] == origin["id"] or e["burn_t"] <= 0.0:
 			continue
-		if absi(int(e["lane"]) - int(c["lane"])) > 1:
+		if absi(int(e["lane"]) - int(c["lane"])) > int(st.get("lane_reach", 1)):
 			continue
 		if absf(e["x"] - origin["x"]) <= float(st["chain_range"]):
 			cand.append(e)

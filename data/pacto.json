@@ -1,0 +1,19 @@
+[
+  {"title":"El umbral", "spawns":[
+    {"lane":0, "kind":"campesino", "count":3, "gap":1.5},
+    {"lane":1, "kind":"campesino", "count":3, "gap":1.3, "delay":0.65},
+    {"lane":2, "kind":"campesino", "count":3, "gap":1.2, "delay":1.0}
+  ]},
+  {"title":"Picas y virotes", "spawns":[
+    {"lane":0, "kind":"escudero", "count":1},
+    {"lane":2, "kind":"ballestero", "count":2, "gap":2.1, "delay":0.2},
+    {"lane":1, "kind":"capataz", "count":1, "delay":1.5},
+    {"lane":-1, "kind":"campesino", "count":12, "gap":0.55}
+  ]},
+  {"title":"El Verdugo", "spawns":[
+    {"lane":0, "kind":"escudero", "count":2, "gap":3.0},
+    {"lane":1, "kind":"verdugo", "count":1, "delay":2.5},
+    {"lane":2, "kind":"ballestero", "count":2, "gap":1.8},
+    {"lane":-1, "kind":"campesino", "count":14, "gap":0.5}
+  ]}
+]
